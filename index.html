@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlastMind AI Tactical Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="app__eyebrow">Tactical Dashboard</p>
+          <h1>BlastMind AI</h1>
+          <p class="app__subtitle">
+            Rapid decision support for 8x8 block tactics. Input, analyze, execute.
+          </p>
+        </div>
+        <div class="app__status">
+          <span class="status__label">Response target</span>
+          <span class="status__value"><strong>&lt; 0.5s</strong> client-side</span>
+          <span class="status__badge">Neon Cyber</span>
+        </div>
+      </header>
+
+      <section class="command-center">
+        <div class="command-center__actions">
+          <button class="btn btn--primary" id="scan-btn">Scan Screenshot</button>
+          <button class="btn btn--accent" id="analyze-btn">Analyze / Solve</button>
+          <button class="btn btn--ghost" id="reset-btn">Reset Grid</button>
+        </div>
+        <div class="command-center__toggles">
+          <div class="toggle-group">
+            <span class="toggle-group__label">Mode</span>
+            <button class="toggle is-active" data-mode="survival">Survival</button>
+            <button class="toggle" data-mode="score">Score</button>
+          </div>
+          <div class="upload">
+            <input type="file" id="scan-input" accept="image/*" hidden />
+            <span class="upload__hint">Auto-scan with OCR &amp; CV pipeline</span>
+          </div>
+        </div>
+      </section>
+
+      <main class="layout">
+        <section class="arena">
+          <div class="panel__header">
+            <h2>The Arena</h2>
+            <p>Manual mode: tap cells to toggle. Ghost overlay shows AI suggestions.</p>
+          </div>
+          <div class="arena__grid" id="arena-grid" aria-label="8x8 block grid"></div>
+          <div class="arena__legend">
+            <span class="legend legend--empty">Empty</span>
+            <span class="legend legend--filled">Filled</span>
+            <span class="legend legend--ghost">Ghost Move</span>
+          </div>
+        </section>
+
+        <section class="arsenal">
+          <div class="panel__header">
+            <h2>The Arsenal</h2>
+            <p>Drag blocks into slots. Carousel holds every tactic block.</p>
+          </div>
+          <div class="arsenal__slots">
+            <div class="slot" data-slot="1">
+              <span>Slot 1</span>
+              <div class="slot__preview" id="slot-1"></div>
+            </div>
+            <div class="slot" data-slot="2">
+              <span>Slot 2</span>
+              <div class="slot__preview" id="slot-2"></div>
+            </div>
+            <div class="slot" data-slot="3">
+              <span>Slot 3</span>
+              <div class="slot__preview" id="slot-3"></div>
+            </div>
+          </div>
+          <div class="carousel" id="block-carousel" aria-label="Block picker"></div>
+        </section>
+
+        <section class="intel">
+          <div class="panel__header">
+            <h2>Command Intel</h2>
+            <p>Simulation + scoring stacked for rapid tactical feedback.</p>
+          </div>
+          <div class="intel__card">
+            <h3>Processing Pipeline</h3>
+            <ol>
+              <li>Simulate all placements for 3 blocks.</li>
+              <li>Score clears, combos, and fragmentation.</li>
+              <li>Rank sequences to maximize objectives.</li>
+            </ol>
+          </div>
+          <div class="intel__card">
+            <h3>Creative Add-ons</h3>
+            <ul>
+              <li>Heatmap to visualize danger zones.</li>
+              <li>Undo / redo for what-if scenarios.</li>
+              <li>Dark mode optimized neon UI.</li>
+            </ul>
+          </div>
+          <div class="intel__card" id="analysis-status">
+            <h3>Status</h3>
+            <p>Awaiting input. Scan or fill the board to begin.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
